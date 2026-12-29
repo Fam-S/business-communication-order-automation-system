@@ -1,0 +1,28 @@
+# Local source files containing demo records or connection-specific values
+GlowCare_Marketing.xlsx
+GlowCare - Email Marketing Automation.json
+
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# n8n and local runtime files
+.n8n/
+n8n_data/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+*.tmp
+tmp/
+temp/

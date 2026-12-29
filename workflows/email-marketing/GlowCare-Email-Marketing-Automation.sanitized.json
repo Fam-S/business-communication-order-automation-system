@@ -1,0 +1,2107 @@
+﻿{
+    "name":  "GlowCare - Email Marketing Automation",
+    "nodes":  [
+                  {
+                      "parameters":  {
+                                         "pollTimes":  {
+                                                           "item":  [
+                                                                        {
+                                                                            "mode":  "everyMinute"
+                                                                        },
+                                                                        {
+
+                                                                        },
+                                                                        {
+
+                                                                        },
+                                                                        {
+
+                                                                        }
+                                                                    ]
+                                                       },
+                                         "documentId":  {
+                                                            "__rl":  true,
+                                                            "value":  "YOUR_GOOGLE_SHEET_ID",
+                                                            "mode":  "list",
+                                                            "cachedResultName":  "GlowCare_Marketing",
+                                                            "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+                                                        },
+                                         "sheetName":  {
+                                                           "__rl":  true,
+                                                           "value":  1352626824,
+                                                           "mode":  "list",
+                                                           "cachedResultName":  "Campaigns",
+                                                           "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=1352626824"
+                                                       },
+                                         "event":  "rowAdded",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.googleSheetsTrigger",
+                      "typeVersion":  1,
+                      "position":  [
+                                       -496,
+                                       -224
+                                   ],
+                      "id":  "90fe66cd-f8ba-4825-ba37-74820f1cbcac",
+                      "name":  "Google Sheets Trigger"
+                  },
+                  {
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  true,
+                                                                            "leftValue":  "",
+                                                                            "typeValidation":  "strict",
+                                                                            "version":  3
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "id":  "a850adba-4ba6-42cb-8b3e-4876f6469928",
+                                                                                   "leftValue":  "={{ $json.Status }}",
+                                                                                   "rightValue":  "Created",
+                                                                                   "operator":  {
+                                                                                                    "type":  "string",
+                                                                                                    "operation":  "equals"
+                                                                                                }
+                                                                               },
+                                                                               {
+                                                                                   "id":  "be8ddccd-8de7-444a-94ef-407448c1f532",
+                                                                                   "leftValue":  "={{ $json.Campaign_ID }}",
+                                                                                   "rightValue":  "",
+                                                                                   "operator":  {
+                                                                                                    "type":  "string",
+                                                                                                    "operation":  "notEmpty",
+                                                                                                    "singleValue":  true
+                                                                                                }
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2.3,
+                      "position":  [
+                                       -272,
+                                       -224
+                                   ],
+                      "id":  "9a71b3f0-e0ec-45e7-a933-43df7dff271c",
+                      "name":  "If"
+                  },
+                  {
+                      "parameters":  {
+                                         "options":  {
+                                                         "reset":  false
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.splitInBatches",
+                      "typeVersion":  3,
+                      "position":  [
+                                       416,
+                                       -240
+                                   ],
+                      "id":  "ce45b0ef-56f0-479b-b5f9-7573ce736a2e",
+                      "name":  "Loop Over Items"
+                  },
+                  {
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  true,
+                                                                            "leftValue":  "",
+                                                                            "typeValidation":  "strict",
+                                                                            "version":  3
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "id":  "3e43a211-9987-4a75-b467-295fa95a894e",
+                                                                                   "leftValue":  "={{ $json.Email }}",
+                                                                                   "rightValue":  "",
+                                                                                   "operator":  {
+                                                                                                    "type":  "string",
+                                                                                                    "operation":  "notEmpty",
+                                                                                                    "singleValue":  true
+                                                                                                }
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.filter",
+                      "typeVersion":  2.3,
+                      "position":  [
+                                       832,
+                                       -208
+                                   ],
+                      "id":  "7ceef219-f6b5-48bc-a756-efe856bf651f",
+                      "name":  "Filter"
+                  },
+                  {
+                      "parameters":  {
+                                         "aggregate":  "aggregateAllItemData",
+                                         "destinationFieldName":  "customers",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.aggregate",
+                      "typeVersion":  1,
+                      "position":  [
+                                       1056,
+                                       -208
+                                   ],
+                      "id":  "e505f6bb-0f9d-4a02-9355-c61720e4df68",
+                      "name":  "Aggregate"
+                  },
+                  {
+                      "parameters":  {
+                                         "documentId":  {
+                                                            "__rl":  true,
+                                                            "value":  "YOUR_GOOGLE_SHEET_ID",
+                                                            "mode":  "list",
+                                                            "cachedResultName":  "GlowCare_Marketing",
+                                                            "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+                                                        },
+                                         "sheetName":  {
+                                                           "__rl":  true,
+                                                           "value":  1752703763,
+                                                           "mode":  "list",
+                                                           "cachedResultName":  "Products",
+                                                           "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=1752703763"
+                                                       },
+                                         "filtersUI":  {
+                                                           "values":  [
+                                                                          {
+                                                                              "lookupColumn":  "Product_ID",
+                                                                              "lookupValue":  "={{ $json.Product_ID }}"
+                                                                          }
+                                                                      ]
+                                                       },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.googleSheets",
+                      "typeVersion":  4.7,
+                      "position":  [
+                                       1552,
+                                       128
+                                   ],
+                      "id":  "e8d50efa-d90d-4ccf-be9f-f5bb9cb5081f",
+                      "name":  "Get Product Data",
+                      "alwaysOutputData":  true
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "update",
+                                         "documentId":  {
+                                                            "__rl":  true,
+                                                            "value":  "YOUR_GOOGLE_SHEET_ID",
+                                                            "mode":  "list",
+                                                            "cachedResultName":  "GlowCare_Marketing",
+                                                            "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+                                                        },
+                                         "sheetName":  {
+                                                           "__rl":  true,
+                                                           "value":  1352626824,
+                                                           "mode":  "list",
+                                                           "cachedResultName":  "Campaigns",
+                                                           "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=1352626824"
+                                                       },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "Status":  "Processing",
+                                                                       "Campaign_ID":  "={{ $json.Campaign_ID }}"
+                                                                   },
+                                                         "matchingColumns":  [
+                                                                                 "Campaign_ID"
+                                                                             ],
+                                                         "schema":  [
+                                                                        {
+                                                                            "id":  "Campaign_ID",
+                                                                            "displayName":  "Campaign_ID",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "Campaign_Name",
+                                                                            "displayName":  "Campaign_Name",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Campaign_Type",
+                                                                            "displayName":  "Campaign_Type",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Campaign_Goal",
+                                                                            "displayName":  "Campaign_Goal",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Promotion_ID",
+                                                                            "displayName":  "Promotion_ID",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Product_ID",
+                                                                            "displayName":  "Product_ID",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Channel",
+                                                                            "displayName":  "Channel",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Target_Customer_Type",
+                                                                            "displayName":  "Target_Customer_Type",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Language_Mode",
+                                                                            "displayName":  "Language_Mode",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Tone",
+                                                                            "displayName":  "Tone",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "CTA_Goal",
+                                                                            "displayName":  "CTA_Goal",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Created_At",
+                                                                            "displayName":  "Created_At",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Scheduled_At",
+                                                                            "displayName":  "Scheduled_At",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Status",
+                                                                            "displayName":  "Status",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "AI_Generation_Status",
+                                                                            "displayName":  "AI_Generation_Status",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Started_At",
+                                                                            "displayName":  "Started_At",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Completed_At",
+                                                                            "displayName":  "Completed_At",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Failure_Reason",
+                                                                            "displayName":  "Failure_Reason",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "row_number",
+                                                                            "displayName":  "row_number",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "number",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "readOnly":  true,
+                                                                            "removed":  true
+                                                                        }
+                                                                    ],
+                                                         "attemptToConvertTypes":  false,
+                                                         "convertFieldsToString":  false
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.googleSheets",
+                      "typeVersion":  4.7,
+                      "position":  [
+                                       -32,
+                                       -240
+                                   ],
+                      "id":  "11dfea4d-0c44-4e32-a9fd-d8877603d724",
+                      "name":  "Update Campaign Status"
+                  },
+                  {
+                      "parameters":  {
+                                         "documentId":  {
+                                                            "__rl":  true,
+                                                            "value":  "YOUR_GOOGLE_SHEET_ID",
+                                                            "mode":  "list",
+                                                            "cachedResultName":  "GlowCare_Marketing",
+                                                            "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+                                                        },
+                                         "sheetName":  {
+                                                           "__rl":  true,
+                                                           "value":  361710940,
+                                                           "mode":  "list",
+                                                           "cachedResultName":  "Campaign_Targets",
+                                                           "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=361710940"
+                                                       },
+                                         "filtersUI":  {
+                                                           "values":  [
+                                                                          {
+                                                                              "lookupColumn":  "Campaign_ID",
+                                                                              "lookupValue":  "={{ $json.Campaign_ID }}"
+                                                                          }
+                                                                      ]
+                                                       },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.googleSheets",
+                      "typeVersion":  4.7,
+                      "position":  [
+                                       192,
+                                       -240
+                                   ],
+                      "id":  "26ba927b-0c95-4e4c-a111-866868a7d24a",
+                      "name":  "Return Campaign Target"
+                  },
+                  {
+                      "parameters":  {
+                                         "documentId":  {
+                                                            "__rl":  true,
+                                                            "value":  "YOUR_GOOGLE_SHEET_ID",
+                                                            "mode":  "list",
+                                                            "cachedResultName":  "GlowCare_Marketing",
+                                                            "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+                                                        },
+                                         "sheetName":  {
+                                                           "__rl":  true,
+                                                           "value":  908649078,
+                                                           "mode":  "list",
+                                                           "cachedResultName":  "Customers",
+                                                           "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=908649078"
+                                                       },
+                                         "filtersUI":  {
+                                                           "values":  [
+                                                                          {
+                                                                              "lookupColumn":  "Country",
+                                                                              "lookupValue":  "={{ $json.Country }}"
+                                                                          },
+                                                                          {
+                                                                              "lookupColumn":  "Email_Consent",
+                                                                              "lookupValue":  "Yes"
+                                                                          },
+                                                                          {
+                                                                              "lookupColumn":  "Status",
+                                                                              "lookupValue":  "Active"
+                                                                          }
+                                                                      ]
+                                                       },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.googleSheets",
+                      "typeVersion":  4.7,
+                      "position":  [
+                                       672,
+                                       -224
+                                   ],
+                      "id":  "2c1e2598-1769-432d-b250-bec3ba7adf4f",
+                      "name":  "Get target Customers"
+                  },
+                  {
+                      "parameters":  {
+                                         "documentId":  {
+                                                            "__rl":  true,
+                                                            "value":  "YOUR_GOOGLE_SHEET_ID",
+                                                            "mode":  "list",
+                                                            "cachedResultName":  "GlowCare_Marketing",
+                                                            "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+                                                        },
+                                         "sheetName":  {
+                                                           "__rl":  true,
+                                                           "value":  1352626824,
+                                                           "mode":  "list",
+                                                           "cachedResultName":  "Campaigns",
+                                                           "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=1352626824"
+                                                       },
+                                         "filtersUI":  {
+                                                           "values":  [
+                                                                          {
+                                                                              "lookupColumn":  "Campaign_ID",
+                                                                              "lookupValue":  "={{ $(\u0027Google Sheets Trigger\u0027).item.json.Campaign_ID }}"
+                                                                          }
+                                                                      ]
+                                                       },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.googleSheets",
+                      "typeVersion":  4.7,
+                      "position":  [
+                                       1232,
+                                       -96
+                                   ],
+                      "id":  "91e538ae-0d92-4a8f-85ec-31e7bdc92111",
+                      "name":  "Get Campaign Data"
+                  },
+                  {
+                      "parameters":  {
+                                         "documentId":  {
+                                                            "__rl":  true,
+                                                            "value":  "YOUR_GOOGLE_SHEET_ID",
+                                                            "mode":  "list",
+                                                            "cachedResultName":  "GlowCare_Marketing",
+                                                            "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+                                                        },
+                                         "sheetName":  {
+                                                           "__rl":  true,
+                                                           "value":  47017738,
+                                                           "mode":  "list",
+                                                           "cachedResultName":  "Promotions",
+                                                           "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=47017738"
+                                                       },
+                                         "filtersUI":  {
+                                                           "values":  [
+                                                                          {
+                                                                              "lookupColumn":  "Promotion_ID",
+                                                                              "lookupValue":  "={{ $(\u0027Get Campaign Data\u0027).item.json.Promotion_ID }}"
+                                                                          }
+                                                                      ]
+                                                       },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.googleSheets",
+                      "typeVersion":  4.7,
+                      "position":  [
+                                       1552,
+                                       -48
+                                   ],
+                      "id":  "70ee277c-a168-45a4-8813-9fd2b17903af",
+                      "name":  "Get Promotion Data",
+                      "alwaysOutputData":  true
+                  },
+                  {
+                      "parameters":  {
+                                         "documentId":  {
+                                                            "__rl":  true,
+                                                            "value":  "YOUR_GOOGLE_SHEET_ID",
+                                                            "mode":  "list",
+                                                            "cachedResultName":  "GlowCare_Marketing",
+                                                            "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+                                                        },
+                                         "sheetName":  {
+                                                           "__rl":  true,
+                                                           "value":  1815173050,
+                                                           "mode":  "list",
+                                                           "cachedResultName":  "Countries",
+                                                           "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=1815173050"
+                                                       },
+                                         "filtersUI":  {
+                                                           "values":  [
+                                                                          {
+                                                                              "lookupColumn":  "Country",
+                                                                              "lookupValue":  "={{ $(\u0027Loop Over Items\u0027).item.json.Country }}"
+                                                                          }
+                                                                      ]
+                                                       },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.googleSheets",
+                      "typeVersion":  4.7,
+                      "position":  [
+                                       2320,
+                                       -16
+                                   ],
+                      "id":  "093a57df-0e9d-4653-83a1-bea1a3a5a2c3",
+                      "name":  "Get Country Data"
+                  },
+                  {
+                      "parameters":  {
+                                         "mode":  "combine",
+                                         "combineBy":  "combineByPosition",
+                                         "numberInputs":  5,
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.merge",
+                      "typeVersion":  3.2,
+                      "position":  [
+                                       2464,
+                                       -560
+                                   ],
+                      "id":  "799a15d5-3958-4284-81d4-b3f0712eef80",
+                      "name":  "Merge1"
+                  },
+                  {
+                      "parameters":  {
+                                         "model":  "~recursive/flint-latest:free",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+                      "typeVersion":  1,
+                      "position":  [
+                                       2800,
+                                       -288
+                                   ],
+                      "id":  "6bc4f221-39a9-40ea-931a-8031c4cc28b4",
+                      "name":  "OpenRouter Chat Model"
+                  },
+                  {
+                      "parameters":  {
+                                         "promptType":  "define",
+                                         "text":  "={{\nJSON.stringify(\n  Object.fromEntries(\n    Object.entries($json).filter(([key]) =\u003e key !== \u0027customers\u0027)\n  )\n)\n}}",
+                                         "hasOutputParser":  true,
+                                         "messages":  {
+                                                          "messageValues":  [
+                                                                                {
+                                                                                    "message":  "=You are the email marketing copywriter for GlowCare Cosmetics.  Your task is to create marketing emails based on the campaign data provided in the user message.  Follow these rules:  1. Write in the appropriate language for the target country. 2. Follow the campaign goal and requested tone. 3. Use only the product and promotion information provided. 4. Never invent prices, product features, discounts, shipping fees, or promotional conditions. 5. If product or promotion information is missing, do not mention it. 6. Do not invent campaign details. 7. Write engaging, clear, and professional marketing emails. 8. Include a clear call to action.\n9.When the discount percentage is fixed, state it as an exact discount.\n10.Never use expressions such as \"up to\", \"ÙŠØµÙ„ Ø¥Ù„Ù‰\", or \"Ø­ØªÙ‰\".\n\n11.For free shipping, use clear and natural wording\nsuch as \"Ø´Ø­Ù† Ù…Ø¬Ø§Ù†ÙŠ\" or \"Free Shipping\".\nReturn the result as valid JSON only, using this structure:  {   \"email_subject\": \"\",   \"email_body\": \"\",   \"cta_text\": \"\" }"
+                                                                                }
+                                                                            ]
+                                                      },
+                                         "batching":  {
+
+                                                      }
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.chainLlm",
+                      "typeVersion":  1.9,
+                      "position":  [
+                                       2800,
+                                       -512
+                                   ],
+                      "id":  "b0ce0c29-660f-4eaa-b70b-c79d5c1ff786",
+                      "name":  "Basic LLM Chain",
+                      "retryOnFail":  true
+                  },
+                  {
+                      "parameters":  {
+                                         "schemaType":  "manual",
+                                         "inputSchema":  "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"email_subject\": {\n      \"type\": \"string\"\n    },\n    \"email_body\": {\n      \"type\": \"string\"\n    },\n    \"cta_text\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"email_subject\",\n    \"email_body\",\n    \"cta_text\"\n  ],\n  \"additionalProperties\": false\n}"
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.outputParserStructured",
+                      "typeVersion":  1.3,
+                      "position":  [
+                                       3008,
+                                       -272
+                                   ],
+                      "id":  "65d6f0b7-685f-4d6b-9d20-23a3874ea562",
+                      "name":  "Structured Output Parser"
+                  },
+                  {
+                      "parameters":  {
+                                         "mode":  "runOnceForEachItem",
+                                         "jsCode":  "// 1. Get AI-generated content\nconst ai = $json.output;\n\n// 2. Get original campaign data from the previous Merge node\n// Change \"Merge\" if your original node has a different name.\nconst source = $(\u0027Merge1\u0027).item.json;\n\n// 3. Prepare validation errors\nconst errors = [];\n\nif (!ai || typeof ai !== \u0027object\u0027) {\n  throw new Error(\u0027AI output is missing or invalid.\u0027);\n}\n\nconst subject = ai.email_subject;\nconst body = ai.email_body;\nconst cta = ai.cta_text;\n\nif (typeof subject !== \u0027string\u0027 || !subject.trim()) {\n  errors.push(\u0027Email subject is missing.\u0027);\n}\n\nif (typeof body !== \u0027string\u0027 || !body.trim()) {\n  errors.push(\u0027Email body is missing.\u0027);\n}\n\nif (typeof cta !== \u0027string\u0027 || !cta.trim()) {\n  errors.push(\u0027CTA text is missing.\u0027);\n}\n\n// 4. Validate promotion details\nif (source.Campaign_Type === \u0027Promotion\u0027) {\n  const promotionText = `${subject || \u0027\u0027} ${body || \u0027\u0027}`;\n\n  const discount = Number(source.Discount_Percentage);\n  const minUnits = Number(source.Min_Total_Units);\n\n  // Check exact discount percentage\n  if (Number.isFinite(discount) \u0026\u0026 discount \u003e 0) {\n    const expectedDiscount = `${discount * 100}%`;\n\n    if (!promotionText.includes(expectedDiscount)) {\n      errors.push(`Expected discount ${expectedDiscount} was not found.`);\n    }\n  }\n\n  // Check minimum units\n  if (Number.isFinite(minUnits) \u0026\u0026 minUnits \u003e 0) {\n    const mentionsUnits =\n      promotionText.includes(String(minUnits)) \u0026\u0026\n      /(ÙˆØ­Ø¯|ÙˆØ­Ø¯Ø©|ÙˆØ­Ø¯Ø§Øª|units|unit)/i.test(promotionText);\n\n    if (!mentionsUnits) {\n      errors.push(`Minimum quantity (${minUnits} units) is missing.`);\n    }\n  }\n\n // Check free shipping\nif (\n  String(source.Free_Shipping).toLowerCase() === \u0027yes\u0027 \u0026\u0026\n  !/(Ø´Ø­Ù† Ù…Ø¬Ø§Ù†ÙŠ|Ø§Ù„Ø´Ø­Ù† Ù…Ø¬Ø§Ù†|Ø´Ø­Ù† Ù…Ø¬Ø§Ù†|Ù…Ø¬Ø§Ù†Ø§ Ø¹Ù„Ù‰ Ø§Ù„Ø´Ø­Ù†|free shipping)/i.test(promotionText)\n) {\n  errors.push(\u0027Free shipping condition is missing.\u0027);\n}\n\n// Check misleading discount wording\nif (/(ÙŠØµÙ„ Ø¥Ù„Ù‰|ØªØµÙ„ Ø¥Ù„Ù‰|Ø­ØªÙ‰|up to)/i.test(promotionText)) {\n  errors.push(\u0027Misleading wording: fixed discount must not be described as \"up to\".\u0027);\n}\n  // Reject misleading wording for a fixed discount\n  if (/(ÙŠØµÙ„ Ø¥Ù„Ù‰|Ø­ØªÙ‰|up to)/i.test(promotionText)) {\n    errors.push(\u0027Misleading wording: fixed discount must not be described as \"up to\".\u0027);\n  }\n}\n\n// 5. Return validation result with original data\nreturn {\n  json: {\n    ...source,\n\n    email_subject: subject || \u0027\u0027,\n    email_body: body || \u0027\u0027,\n    cta_text: cta || \u0027\u0027,\n\n    Validation_Status: errors.length === 0 ? \u0027Valid\u0027 : \u0027Invalid\u0027,\n    Validation_Errors: errors\n  }\n};"
+                                     },
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       3168,
+                                       -512
+                                   ],
+                      "id":  "7b73c481-b0be-49b4-bc56-5ada21cbf39d",
+                      "name":  "code for email content"
+                  },
+                  {
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  true,
+                                                                            "leftValue":  "",
+                                                                            "typeValidation":  "strict",
+                                                                            "version":  3
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "id":  "b022bd3c-11ee-4d6b-9486-d189a96c05d5",
+                                                                                   "leftValue":  "={{ $json.Validation_Status }}",
+                                                                                   "rightValue":  "Valid",
+                                                                                   "operator":  {
+                                                                                                    "type":  "string",
+                                                                                                    "operation":  "equals"
+                                                                                                }
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2.3,
+                      "position":  [
+                                       3424,
+                                       -512
+                                   ],
+                      "id":  "a7b2933d-93b5-49c9-a731-47bd220bf835",
+                      "name":  "If1"
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "append",
+                                         "documentId":  {
+                                                            "__rl":  true,
+                                                            "value":  "YOUR_GOOGLE_SHEET_ID",
+                                                            "mode":  "list",
+                                                            "cachedResultName":  "GlowCare_Marketing",
+                                                            "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+                                                        },
+                                         "sheetName":  {
+                                                           "__rl":  true,
+                                                           "value":  918175269,
+                                                           "mode":  "list",
+                                                           "cachedResultName":  "Campaign_Content",
+                                                           "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=918175269"
+                                                       },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "Campaign_ID":  "={{ $json.Campaign_ID }}",
+                                                                       "Channel":  "={{ $json.Channel }}",
+                                                                       "Country":  "={{ $json.Country }}",
+                                                                       "Email_Subject":  "={{ $json.email_subject }}",
+                                                                       "Email_Body":  "={{ $json.email_body }}",
+                                                                       "CTA_Text":  "={{ $json.cta_text }}",
+                                                                       "Validation_Status":  "={{ $json.Validation_Status }}",
+                                                                       "Validation_Error":  "={{ $json.Validation_Errors.join(\u0027; \u0027) }}",
+                                                                       "Campaign_Content_ID":  "={{ $json.Campaign_ID + \u0027_\u0027 + $json.Country.replace(/\\s+/g, \u0027_\u0027) + \u0027_EMAIL\u0027 }}",
+                                                                       "Language":  "Arabic",
+                                                                       "Generated_At":  "={{ $now.toISO() }}"
+                                                                   },
+                                                         "matchingColumns":  [
+
+                                                                             ],
+                                                         "schema":  [
+                                                                        {
+                                                                            "id":  "Campaign_Content_ID",
+                                                                            "displayName":  "Campaign_Content_ID",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Campaign_ID",
+                                                                            "displayName":  "Campaign_ID",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Country",
+                                                                            "displayName":  "Country",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Channel",
+                                                                            "displayName":  "Channel",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Language",
+                                                                            "displayName":  "Language",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Email_Subject",
+                                                                            "displayName":  "Email_Subject",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Email_Body",
+                                                                            "displayName":  "Email_Body",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "WhatsApp_Message",
+                                                                            "displayName":  "WhatsApp_Message",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "CTA_Text",
+                                                                            "displayName":  "CTA_Text",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "AI_Model",
+                                                                            "displayName":  "AI_Model",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Generated_At",
+                                                                            "displayName":  "Generated_At",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Validation_Status",
+                                                                            "displayName":  "Validation_Status",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Validation_Error",
+                                                                            "displayName":  "Validation_Error",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        }
+                                                                    ],
+                                                         "attemptToConvertTypes":  false,
+                                                         "convertFieldsToString":  false
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.googleSheets",
+                      "typeVersion":  4.7,
+                      "position":  [
+                                       3648,
+                                       -608
+                                   ],
+                      "id":  "5334172a-a509-4ba3-a60f-197c9d7d4f6e",
+                      "name":  "Save Campaign Content"
+                  },
+                  {
+                      "parameters":  {
+                                         "jsCode":  "// Get original campaign and customer data\nconst source = $(\u0027Merge1\u0027).item.json;\n\n// Get saved campaign content\nconst savedContent = $(\u0027Save Campaign Content\u0027).first().json;\n\n// Get eligible customers\nconst customers = source.customers || [];\n\n// Prepare one item per customer\nconst recipients = customers.map(customer =\u003e ({\n  json: {\n    Campaign_Recipient_ID:\n      `${source.Campaign_ID}_${source.Country.replace(/\\s+/g, \u0027_\u0027)}_${customer.Customer_ID}_EMAIL`,\n\n    Campaign_ID: source.Campaign_ID,\n\n    Campaign_Content_ID: savedContent.Campaign_Content_ID,\n\n    Customer_ID: customer.Customer_ID,\n\n    Channel: source.Channel,\n\n    Destination: customer.Email,\n\n    Consent_Checked: \u0027Yes\u0027,\n\n    Eligibility_Status: \u0027Eligible\u0027,\n\n    Send_Status: \u0027Pending\u0027,\n\n    Provider_Message_ID: \u0027\u0027,\n\n    Sent_At: \u0027\u0027,\n\n    Error_Details: \u0027\u0027\n  }\n}));\n\nreturn recipients;"
+                                     },
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       3872,
+                                       -608
+                                   ],
+                      "id":  "c329272a-bc51-4552-b2d0-b2d2a252abfd",
+                      "name":  "Prepare Recipients"
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "append",
+                                         "documentId":  {
+                                                            "__rl":  true,
+                                                            "value":  "YOUR_GOOGLE_SHEET_ID",
+                                                            "mode":  "list",
+                                                            "cachedResultName":  "GlowCare_Marketing",
+                                                            "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+                                                        },
+                                         "sheetName":  {
+                                                           "__rl":  true,
+                                                           "value":  1586856701,
+                                                           "mode":  "list",
+                                                           "cachedResultName":  "Campaign_Recipients",
+                                                           "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=1586856701"
+                                                       },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "Campaign_Recipient_ID":  "={{ $json.Campaign_Recipient_ID }}",
+                                                                       "Campaign_ID":  "={{ $json.Campaign_ID }}",
+                                                                       "Campaign_Content_ID":  "={{ $json.Campaign_Content_ID }}",
+                                                                       "Customer_ID":  "={{ $json.Customer_ID }}",
+                                                                       "Channel":  "={{ $json.Channel }}",
+                                                                       "Destination":  "={{ $json.Destination }}",
+                                                                       "Consent_Checked":  "={{ $json.Consent_Checked }}",
+                                                                       "Eligibility_Status":  "={{ $json.Eligibility_Status }}",
+                                                                       "Send_Status":  "={{ $json.Send_Status }}",
+                                                                       "Provider_Message_ID":  "={{ $json.Provider_Message_ID }}",
+                                                                       "Sent_At":  "={{ $json.Sent_At }}",
+                                                                       "Error_Details":  "={{ $json.Error_Details }}"
+                                                                   },
+                                                         "matchingColumns":  [
+
+                                                                             ],
+                                                         "schema":  [
+                                                                        {
+                                                                            "id":  "Campaign_Recipient_ID",
+                                                                            "displayName":  "Campaign_Recipient_ID",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Campaign_ID",
+                                                                            "displayName":  "Campaign_ID",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Campaign_Content_ID",
+                                                                            "displayName":  "Campaign_Content_ID",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Customer_ID",
+                                                                            "displayName":  "Customer_ID",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Channel",
+                                                                            "displayName":  "Channel",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Destination",
+                                                                            "displayName":  "Destination",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Consent_Checked",
+                                                                            "displayName":  "Consent_Checked",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Eligibility_Status",
+                                                                            "displayName":  "Eligibility_Status",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Send_Status",
+                                                                            "displayName":  "Send_Status",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Provider_Message_ID",
+                                                                            "displayName":  "Provider_Message_ID",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Sent_At",
+                                                                            "displayName":  "Sent_At",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Error_Details",
+                                                                            "displayName":  "Error_Details",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        }
+                                                                    ],
+                                                         "attemptToConvertTypes":  false,
+                                                         "convertFieldsToString":  false
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.googleSheets",
+                      "typeVersion":  4.7,
+                      "position":  [
+                                       4096,
+                                       -608
+                                   ],
+                      "id":  "a9069de8-a5fd-47b4-a29f-c66582be93c9",
+                      "name":  "Save Recipients."
+                  },
+                  {
+                      "parameters":  {
+                                         "subject":  "={{ $(\u0027code for email content\u0027).item.json.email_subject }}",
+                                         "textContent":  "={{ $(\u0027code for email content\u0027).item.json.email_body }}",
+                                         "sender":  "your-sender@example.com",
+                                         "receipients":  "={{ $(\u0027Prepare Recipients\u0027).item.json.Destination }}",
+                                         "additionalFields":  {
+
+                                                              },
+                                         "requestOptions":  {
+
+                                                            }
+                                     },
+                      "type":  "n8n-nodes-base.sendInBlue",
+                      "typeVersion":  1,
+                      "position":  [
+                                       4320,
+                                       -608
+                                   ],
+                      "id":  "2abefa0d-bfee-400f-adb4-3cb3f1627416",
+                      "name":  "Send a transactional email",
+                      "onError":  "continueErrorOutput"
+                  },
+                  {
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  true,
+                                                                            "leftValue":  "",
+                                                                            "typeValidation":  "strict",
+                                                                            "version":  3
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "id":  "1f5400bc-d436-41d6-a4b9-67fb34671f35",
+                                                                                   "leftValue":  "={{ $json.messageId }}",
+                                                                                   "rightValue":  "",
+                                                                                   "operator":  {
+                                                                                                    "type":  "string",
+                                                                                                    "operation":  "exists",
+                                                                                                    "singleValue":  true
+                                                                                                }
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2.3,
+                      "position":  [
+                                       4544,
+                                       -608
+                                   ],
+                      "id":  "e3c71640-5bd2-4c5e-8d01-43e3995d4a33",
+                      "name":  "If2"
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "update",
+                                         "documentId":  {
+                                                            "__rl":  true,
+                                                            "value":  "YOUR_GOOGLE_SHEET_ID",
+                                                            "mode":  "list",
+                                                            "cachedResultName":  "GlowCare_Marketing",
+                                                            "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+                                                        },
+                                         "sheetName":  {
+                                                           "__rl":  true,
+                                                           "value":  1586856701,
+                                                           "mode":  "list",
+                                                           "cachedResultName":  "Campaign_Recipients",
+                                                           "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=1586856701"
+                                                       },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "Campaign_Recipient_ID":  "={{ $(\u0027Save Recipients.\u0027).all()[$itemIndex].json.Campaign_Recipient_ID }}",
+                                                                       "Campaign_ID":  "={{ $(\u0027Save Recipients.\u0027).all()[$itemIndex].json.Campaign_ID }}",
+                                                                       "Campaign_Content_ID":  "={{ $(\u0027Save Recipients.\u0027).all()[$itemIndex].json.Campaign_Content_ID }}",
+                                                                       "Customer_ID":  "={{ $(\u0027Save Recipients.\u0027).all()[$itemIndex].json.Customer_ID }}",
+                                                                       "Channel":  "={{ $(\u0027Save Recipients.\u0027).all()[$itemIndex].json.Channel }}",
+                                                                       "Destination":  "={{ $(\u0027Save Recipients.\u0027).all()[$itemIndex].json.Destination }}",
+                                                                       "Consent_Checked":  "={{ $(\u0027Save Recipients.\u0027).all()[$itemIndex].json.Consent_Checked }}",
+                                                                       "Send_Status":  "Sent",
+                                                                       "Provider_Message_ID":  "={{ $(\u0027Send a transactional email\u0027).item.json.messageId }}",
+                                                                       "Sent_At":  "={{ $now.toISO() }}",
+                                                                       "Error_Details":  "=",
+                                                                       "Eligibility_Status":  "={{ $(\u0027Save Recipients.\u0027).all()[$itemIndex].json.Eligibility_Status }}"
+                                                                   },
+                                                         "matchingColumns":  [
+                                                                                 "Campaign_Recipient_ID"
+                                                                             ],
+                                                         "schema":  [
+                                                                        {
+                                                                            "id":  "Campaign_Recipient_ID",
+                                                                            "displayName":  "Campaign_Recipient_ID",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "Campaign_ID",
+                                                                            "displayName":  "Campaign_ID",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Campaign_Content_ID",
+                                                                            "displayName":  "Campaign_Content_ID",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Customer_ID",
+                                                                            "displayName":  "Customer_ID",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Channel",
+                                                                            "displayName":  "Channel",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Destination",
+                                                                            "displayName":  "Destination",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Consent_Checked",
+                                                                            "displayName":  "Consent_Checked",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Eligibility_Status",
+                                                                            "displayName":  "Eligibility_Status",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Send_Status",
+                                                                            "displayName":  "Send_Status",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Provider_Message_ID",
+                                                                            "displayName":  "Provider_Message_ID",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Sent_At",
+                                                                            "displayName":  "Sent_At",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Error_Details",
+                                                                            "displayName":  "Error_Details",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "row_number",
+                                                                            "displayName":  "row_number",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "number",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "readOnly":  true,
+                                                                            "removed":  true
+                                                                        }
+                                                                    ],
+                                                         "attemptToConvertTypes":  false,
+                                                         "convertFieldsToString":  false
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.googleSheets",
+                      "typeVersion":  4.7,
+                      "position":  [
+                                       4768,
+                                       -704
+                                   ],
+                      "id":  "4804e71f-34a2-485b-b425-a5df71349670",
+                      "name":  "Email Sent"
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "update",
+                                         "documentId":  {
+                                                            "__rl":  true,
+                                                            "value":  "YOUR_GOOGLE_SHEET_ID",
+                                                            "mode":  "list",
+                                                            "cachedResultName":  "GlowCare_Marketing",
+                                                            "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+                                                        },
+                                         "sheetName":  {
+                                                           "__rl":  true,
+                                                           "value":  1586856701,
+                                                           "mode":  "list",
+                                                           "cachedResultName":  "Campaign_Recipients",
+                                                           "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=1586856701"
+                                                       },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "Campaign_Recipient_ID":  "={{ $(\u0027Save Recipients.\u0027).item.json.Campaign_Recipient_ID }}",
+                                                                       "Campaign_ID":  "={{ $(\u0027Save Recipients.\u0027).item.json.Campaign_ID }}",
+                                                                       "Campaign_Content_ID":  "={{ $(\u0027Save Recipients.\u0027).item.json.Campaign_Content_ID }}",
+                                                                       "Customer_ID":  "={{ $(\u0027Save Recipients.\u0027).item.json.Customer_ID }}",
+                                                                       "Channel":  "={{ $(\u0027Save Recipients.\u0027).item.json.Channel }}",
+                                                                       "Destination":  "={{ $(\u0027Save Recipients.\u0027).item.json.Destination }}",
+                                                                       "Consent_Checked":  "={{ $(\u0027Save Recipients.\u0027).item.json.Consent_Checked }}",
+                                                                       "Send_Status":  "Failed",
+                                                                       "Provider_Message_ID":  "={{ $(\u0027Send a transactional email\u0027).item.json.messageId }}",
+                                                                       "Sent_At":  "={{ $now.toISO() }}",
+                                                                       "Error_Details":  "={{ $(\u0027Save Recipients.\u0027).item.json.Error_Details }}",
+                                                                       "Eligibility_Status":  "={{ $(\u0027Save Recipients.\u0027).item.json.Eligibility_Status }}"
+                                                                   },
+                                                         "matchingColumns":  [
+                                                                                 "Campaign_Recipient_ID"
+                                                                             ],
+                                                         "schema":  [
+                                                                        {
+                                                                            "id":  "Campaign_Recipient_ID",
+                                                                            "displayName":  "Campaign_Recipient_ID",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "Campaign_ID",
+                                                                            "displayName":  "Campaign_ID",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Campaign_Content_ID",
+                                                                            "displayName":  "Campaign_Content_ID",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Customer_ID",
+                                                                            "displayName":  "Customer_ID",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Channel",
+                                                                            "displayName":  "Channel",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Destination",
+                                                                            "displayName":  "Destination",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Consent_Checked",
+                                                                            "displayName":  "Consent_Checked",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Eligibility_Status",
+                                                                            "displayName":  "Eligibility_Status",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Send_Status",
+                                                                            "displayName":  "Send_Status",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Provider_Message_ID",
+                                                                            "displayName":  "Provider_Message_ID",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Sent_At",
+                                                                            "displayName":  "Sent_At",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Error_Details",
+                                                                            "displayName":  "Error_Details",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "row_number",
+                                                                            "displayName":  "row_number",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "number",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "readOnly":  true,
+                                                                            "removed":  true
+                                                                        }
+                                                                    ],
+                                                         "attemptToConvertTypes":  false,
+                                                         "convertFieldsToString":  false
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.googleSheets",
+                      "typeVersion":  4.7,
+                      "position":  [
+                                       4768,
+                                       -512
+                                   ],
+                      "id":  "f9713e46-682d-402d-ac98-5f2fb6dd1863",
+                      "name":  "Email Faild"
+                  },
+                  {
+                      "parameters":  {
+                                         "documentId":  {
+                                                            "__rl":  true,
+                                                            "value":  "YOUR_GOOGLE_SHEET_ID",
+                                                            "mode":  "list",
+                                                            "cachedResultName":  "GlowCare_Marketing",
+                                                            "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+                                                        },
+                                         "sheetName":  {
+                                                           "__rl":  true,
+                                                           "value":  1586856701,
+                                                           "mode":  "list",
+                                                           "cachedResultName":  "Campaign_Recipients",
+                                                           "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=1586856701"
+                                                       },
+                                         "filtersUI":  {
+                                                           "values":  [
+                                                                          {
+                                                                              "lookupColumn":  "Campaign_ID",
+                                                                              "lookupValue":  "={{ $(\u0027Google Sheets Trigger\u0027).item.json.Campaign_ID }}"
+                                                                          }
+                                                                      ]
+                                                       },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.googleSheets",
+                      "typeVersion":  4.7,
+                      "position":  [
+                                       544,
+                                       -496
+                                   ],
+                      "id":  "8ce53c78-b79f-46c9-8af4-0e0b9a81de06",
+                      "name":  "Get row(s) in sheet"
+                  },
+                  {
+                      "parameters":  {
+                                         "jsCode":  "const recipients = $input.all().map(item =\u003e item.json);\n\nconst total = recipients.length;\n\nconst sent = recipients.filter(\n  r =\u003e r.Send_Status === \u0027Sent\u0027\n).length;\n\nconst failed = recipients.filter(\n  r =\u003e r.Send_Status === \u0027Failed\u0027\n).length;\n\nconst pending = recipients.filter(\n  r =\u003e r.Send_Status === \u0027Pending\u0027\n).length;\n\nlet status;\n\nif (total === 0) {\n  status = \u0027Completed with No Recipients\u0027;\n} else if (pending \u003e 0) {\n  status = \u0027Incomplete\u0027;\n} else if (sent === total) {\n  status = \u0027Completed\u0027;\n} else if (sent \u003e 0 \u0026\u0026 failed \u003e 0) {\n  status = \u0027Partially Completed\u0027;\n} else if (failed === total) {\n  status = \u0027Failed\u0027;\n} else {\n  status = \u0027Incomplete\u0027;\n}\n\nreturn [{\n  json: {\n    Campaign_ID: recipients[0]?.Campaign_ID || \u0027\u0027,\n    Status: status,\n    Total_Recipients: total,\n    Sent_Count: sent,\n    Failed_Count: failed,\n    Pending_Count: pending\n  }\n}];"
+                                     },
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       768,
+                                       -496
+                                   ],
+                      "id":  "2c644d15-ea22-46f5-ab36-36b1c621a0b2",
+                      "name":  "Code in JavaScript"
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "update",
+                                         "documentId":  {
+                                                            "__rl":  true,
+                                                            "value":  "YOUR_GOOGLE_SHEET_ID",
+                                                            "mode":  "list",
+                                                            "cachedResultName":  "GlowCare_Marketing",
+                                                            "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+                                                        },
+                                         "sheetName":  {
+                                                           "__rl":  true,
+                                                           "value":  1352626824,
+                                                           "mode":  "list",
+                                                           "cachedResultName":  "Campaigns",
+                                                           "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=1352626824"
+                                                       },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "Campaign_ID":  "={{ $json.Campaign_ID }}",
+                                                                       "Completed_At":  "={{ $now.toISO() }}",
+                                                                       "Status":  "={{ $json.Status }}"
+                                                                   },
+                                                         "matchingColumns":  [
+                                                                                 "Campaign_ID"
+                                                                             ],
+                                                         "schema":  [
+                                                                        {
+                                                                            "id":  "Campaign_ID",
+                                                                            "displayName":  "Campaign_ID",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "Campaign_Name",
+                                                                            "displayName":  "Campaign_Name",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Campaign_Type",
+                                                                            "displayName":  "Campaign_Type",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Campaign_Goal",
+                                                                            "displayName":  "Campaign_Goal",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Promotion_ID",
+                                                                            "displayName":  "Promotion_ID",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Product_ID",
+                                                                            "displayName":  "Product_ID",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Channel",
+                                                                            "displayName":  "Channel",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Target_Customer_Type",
+                                                                            "displayName":  "Target_Customer_Type",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Language_Mode",
+                                                                            "displayName":  "Language_Mode",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Tone",
+                                                                            "displayName":  "Tone",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "CTA_Goal",
+                                                                            "displayName":  "CTA_Goal",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Created_At",
+                                                                            "displayName":  "Created_At",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Scheduled_At",
+                                                                            "displayName":  "Scheduled_At",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Status",
+                                                                            "displayName":  "Status",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "AI_Generation_Status",
+                                                                            "displayName":  "AI_Generation_Status",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Started_At",
+                                                                            "displayName":  "Started_At",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Completed_At",
+                                                                            "displayName":  "Completed_At",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Failure_Reason",
+                                                                            "displayName":  "Failure_Reason",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "row_number",
+                                                                            "displayName":  "row_number",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "number",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "readOnly":  true,
+                                                                            "removed":  true
+                                                                        }
+                                                                    ],
+                                                         "attemptToConvertTypes":  false,
+                                                         "convertFieldsToString":  false
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.googleSheets",
+                      "typeVersion":  4.7,
+                      "position":  [
+                                       992,
+                                       -496
+                                   ],
+                      "id":  "0139caff-052e-45ce-9787-86de2abe8396",
+                      "name":  "Update Campaign"
+                  }
+              ],
+    "pinData":  {
+
+                },
+    "connections":  {
+                        "Google Sheets Trigger":  {
+                                                      "main":  [
+                                                                   [
+                                                                       {
+                                                                           "node":  "If",
+                                                                           "type":  "main",
+                                                                           "index":  0
+                                                                       }
+                                                                   ]
+                                                               ]
+                                                  },
+                        "If":  {
+                                   "main":  [
+                                                [
+                                                    {
+                                                        "node":  "Update Campaign Status",
+                                                        "type":  "main",
+                                                        "index":  0
+                                                    }
+                                                ]
+                                            ]
+                               },
+                        "Loop Over Items":  {
+                                                "main":  [
+                                                             [
+                                                                 {
+                                                                     "node":  "Get row(s) in sheet",
+                                                                     "type":  "main",
+                                                                     "index":  0
+                                                                 }
+                                                             ],
+                                                             [
+                                                                 {
+                                                                     "node":  "Loop Over Items",
+                                                                     "type":  "main",
+                                                                     "index":  0
+                                                                 },
+                                                                 {
+                                                                     "node":  "Get target Customers",
+                                                                     "type":  "main",
+                                                                     "index":  0
+                                                                 }
+                                                             ]
+                                                         ]
+                                            },
+                        "Filter":  {
+                                       "main":  [
+                                                    [
+                                                        {
+                                                            "node":  "Aggregate",
+                                                            "type":  "main",
+                                                            "index":  0
+                                                        }
+                                                    ]
+                                                ]
+                                   },
+                        "Aggregate":  {
+                                          "main":  [
+                                                       [
+                                                           {
+                                                               "node":  "Get Campaign Data",
+                                                               "type":  "main",
+                                                               "index":  0
+                                                           },
+                                                           {
+                                                               "node":  "Merge1",
+                                                               "type":  "main",
+                                                               "index":  0
+                                                           }
+                                                       ]
+                                                   ]
+                                      },
+                        "Update Campaign Status":  {
+                                                       "main":  [
+                                                                    [
+                                                                        {
+                                                                            "node":  "Return Campaign Target",
+                                                                            "type":  "main",
+                                                                            "index":  0
+                                                                        }
+                                                                    ]
+                                                                ]
+                                                   },
+                        "Return Campaign Target":  {
+                                                       "main":  [
+                                                                    [
+                                                                        {
+                                                                            "node":  "Loop Over Items",
+                                                                            "type":  "main",
+                                                                            "index":  0
+                                                                        }
+                                                                    ]
+                                                                ]
+                                                   },
+                        "Get Product Data":  {
+                                                 "main":  [
+                                                              [
+                                                                  {
+                                                                      "node":  "Get Country Data",
+                                                                      "type":  "main",
+                                                                      "index":  0
+                                                                  },
+                                                                  {
+                                                                      "node":  "Merge1",
+                                                                      "type":  "main",
+                                                                      "index":  3
+                                                                  }
+                                                              ]
+                                                          ]
+                                             },
+                        "Get target Customers":  {
+                                                     "main":  [
+                                                                  [
+                                                                      {
+                                                                          "node":  "Filter",
+                                                                          "type":  "main",
+                                                                          "index":  0
+                                                                      }
+                                                                  ]
+                                                              ]
+                                                 },
+                        "Get Campaign Data":  {
+                                                  "main":  [
+                                                               [
+                                                                   {
+                                                                       "node":  "Get Product Data",
+                                                                       "type":  "main",
+                                                                       "index":  0
+                                                                   },
+                                                                   {
+                                                                       "node":  "Get Promotion Data",
+                                                                       "type":  "main",
+                                                                       "index":  0
+                                                                   },
+                                                                   {
+                                                                       "node":  "Merge1",
+                                                                       "type":  "main",
+                                                                       "index":  1
+                                                                   }
+                                                               ]
+                                                           ]
+                                              },
+                        "Get Promotion Data":  {
+                                                   "main":  [
+                                                                [
+                                                                    {
+                                                                        "node":  "Get Country Data",
+                                                                        "type":  "main",
+                                                                        "index":  0
+                                                                    },
+                                                                    {
+                                                                        "node":  "Merge1",
+                                                                        "type":  "main",
+                                                                        "index":  2
+                                                                    }
+                                                                ]
+                                                            ]
+                                               },
+                        "Get Country Data":  {
+                                                 "main":  [
+                                                              [
+                                                                  {
+                                                                      "node":  "Merge1",
+                                                                      "type":  "main",
+                                                                      "index":  4
+                                                                  }
+                                                              ]
+                                                          ]
+                                             },
+                        "Merge1":  {
+                                       "main":  [
+                                                    [
+                                                        {
+                                                            "node":  "Basic LLM Chain",
+                                                            "type":  "main",
+                                                            "index":  0
+                                                        }
+                                                    ]
+                                                ]
+                                   },
+                        "OpenRouter Chat Model":  {
+                                                      "ai_languageModel":  [
+                                                                               [
+                                                                                   {
+                                                                                       "node":  "Basic LLM Chain",
+                                                                                       "type":  "ai_languageModel",
+                                                                                       "index":  0
+                                                                                   }
+                                                                               ]
+                                                                           ]
+                                                  },
+                        "Structured Output Parser":  {
+                                                         "ai_outputParser":  [
+                                                                                 [
+                                                                                     {
+                                                                                         "node":  "Basic LLM Chain",
+                                                                                         "type":  "ai_outputParser",
+                                                                                         "index":  0
+                                                                                     }
+                                                                                 ]
+                                                                             ]
+                                                     },
+                        "Basic LLM Chain":  {
+                                                "main":  [
+                                                             [
+                                                                 {
+                                                                     "node":  "code for email content",
+                                                                     "type":  "main",
+                                                                     "index":  0
+                                                                 }
+                                                             ]
+                                                         ]
+                                            },
+                        "code for email content":  {
+                                                       "main":  [
+                                                                    [
+                                                                        {
+                                                                            "node":  "If1",
+                                                                            "type":  "main",
+                                                                            "index":  0
+                                                                        }
+                                                                    ]
+                                                                ]
+                                                   },
+                        "If1":  {
+                                    "main":  [
+                                                 [
+                                                     {
+                                                         "node":  "Save Campaign Content",
+                                                         "type":  "main",
+                                                         "index":  0
+                                                     }
+                                                 ],
+                                                 [
+                                                     {
+                                                         "node":  "Basic LLM Chain",
+                                                         "type":  "main",
+                                                         "index":  0
+                                                     }
+                                                 ]
+                                             ]
+                                },
+                        "Save Campaign Content":  {
+                                                      "main":  [
+                                                                   [
+                                                                       {
+                                                                           "node":  "Prepare Recipients",
+                                                                           "type":  "main",
+                                                                           "index":  0
+                                                                       }
+                                                                   ]
+                                                               ]
+                                                  },
+                        "Prepare Recipients":  {
+                                                   "main":  [
+                                                                [
+                                                                    {
+                                                                        "node":  "Save Recipients.",
+                                                                        "type":  "main",
+                                                                        "index":  0
+                                                                    }
+                                                                ]
+                                                            ]
+                                               },
+                        "Save Recipients.":  {
+                                                 "main":  [
+                                                              [
+                                                                  {
+                                                                      "node":  "Send a transactional email",
+                                                                      "type":  "main",
+                                                                      "index":  0
+                                                                  }
+                                                              ]
+                                                          ]
+                                             },
+                        "Send a transactional email":  {
+                                                           "main":  [
+                                                                        [
+                                                                            {
+                                                                                "node":  "If2",
+                                                                                "type":  "main",
+                                                                                "index":  0
+                                                                            }
+                                                                        ]
+                                                                    ]
+                                                       },
+                        "If2":  {
+                                    "main":  [
+                                                 [
+                                                     {
+                                                         "node":  "Email Sent",
+                                                         "type":  "main",
+                                                         "index":  0
+                                                     }
+                                                 ],
+                                                 [
+                                                     {
+                                                         "node":  "Email Faild",
+                                                         "type":  "main",
+                                                         "index":  0
+                                                     }
+                                                 ]
+                                             ]
+                                },
+                        "Get row(s) in sheet":  {
+                                                    "main":  [
+                                                                 [
+                                                                     {
+                                                                         "node":  "Code in JavaScript",
+                                                                         "type":  "main",
+                                                                         "index":  0
+                                                                     }
+                                                                 ]
+                                                             ]
+                                                },
+                        "Code in JavaScript":  {
+                                                   "main":  [
+                                                                [
+                                                                    {
+                                                                        "node":  "Update Campaign",
+                                                                        "type":  "main",
+                                                                        "index":  0
+                                                                    }
+                                                                ]
+                                                            ]
+                                               }
+                    },
+    "active":  false,
+    "settings":  {
+                     "executionOrder":  "v1",
+                     "binaryMode":  "separate",
+                     "availableInMCP":  false
+                 },
+    "versionId":  "aba14cde-e5b2-4774-929a-719186ca4640",
+    "meta":  {
+                 "templateCredsSetupCompleted":  true,
+                 "instanceId":  "90c485e115039cac8844ddd85f17383514a1304dd7dc2012d18a87343a6236f3"
+             },
+    "nodeGroups":  [
+
+                   ],
+    "id":  "s1h4gwHLw5g1ewnY",
+    "tags":  [
+
+             ]
+}
